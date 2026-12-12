@@ -66,3 +66,23 @@ def delete_student(student_id):
 
     conn.commit()
     conn.close()
+
+
+def update_student(student_id, name, email, course, year):
+    conn = get_connection()
+
+    try:
+        conn.execute("""
+            UPDATE students
+            SET name = ?, email = ?, course = ?, year = ?
+            WHERE id = ?
+        """, (name, email, course, year, student_id))
+
+        conn.commit()
+        return True
+
+    except sqlite3.IntegrityError:
+        return False
+
+    finally:
+        conn.close()
